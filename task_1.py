@@ -1,17 +1,22 @@
+from dataclasses import dataclass
 
-# Визначення класу Teacher
+
+# Визначення класу Teacher з використанням dataclass
+@dataclass
 class Teacher:
-    def __init__(self, first_name, last_name, age, email, can_teach_subjects):
-        self.first_name = first_name
-        self.last_name = last_name
-        self.age = age
-        self.email = email
-        self.can_teach_subjects = can_teach_subjects
-        self.assigned_subjects = []
+    first_name: str
+    last_name: str
+    age: int
+    email: str
+    can_teach_subjects: set
+    assigned_subjects: list = None
+
+    def __post_init__(self):
+        if self.assigned_subjects is None:
+            self.assigned_subjects = []
 
 
-def create_schedule(subjects, teachers):
-    # Копія множини предметів для відстеження невиконаних предметів
+def create_schedule(subjects: dict, teachers: list[Teacher]) -> list[Teacher] | None:
     remaining_subjects = set(subjects)
     # Список для збереження призначених викладачів
     assigned_teachers = []
